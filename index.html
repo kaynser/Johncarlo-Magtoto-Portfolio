@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Carlo – Developer Portfolio</title>
+<meta name="description" content="John Carlo builds mobile apps and web systems with Flutter, PHP and Python.">
+<meta name="theme-color" content="#0f1a21" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="John Carlo – Developer Portfolio">
+<meta property="og:description" content="Mobile apps and web systems built with Flutter, PHP and Python.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b6e6e'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EJC%3C/text%3E%3C/svg%3E">
+<script>try{if(!sessionStorage.getItem("seen")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("loading")}catch(e){}</script>
+<style>
+:root{
+  --bg:#f4f7f6; --surface:#ffffff; --text:#14212b; --muted:#4a5b66;
+  --line:#d5dfe0; --accent:#0b6e6e; --accent-ink:#ffffff; --track:#dfe9e8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --max:68rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1a21; --surface:#16252e; --text:#e8f0f2; --muted:#a3b5bd;
+  --line:#27404c; --accent:#5fd3c4; --accent-ink:#06201d; --track:#223743}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.65 var(--sans)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--accent);color:var(--accent-ink);padding:.6rem 1rem;border-radius:.5rem;z-index:20;text-decoration:none;font-weight:600}
+.skip:focus{top:1rem}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none}
+nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:.5rem .75rem;color:var(--muted);text-decoration:none;font-weight:500;border-radius:.5rem}
+nav a:hover{color:var(--text);background:var(--track)}
+
+/* Hero */
+.hero{padding:clamp(3.5rem,10vw,7.5rem) 0 clamp(2.5rem,6vw,4.5rem)}
+.hero-grid{display:grid;gap:1.75rem;align-items:center}
+.me{order:-1;width:8.5rem;height:8.5rem;border-radius:50%;object-fit:cover;object-position:center 30%;border:4px solid var(--accent);background:var(--track)}
+@media (min-width:48rem){.hero-grid{grid-template-columns:1fr auto;gap:3rem}.me{order:0;width:12rem;height:12rem}}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.9rem,12vw,6.5rem);line-height:1;letter-spacing:-.03em;margin:0 0 1.25rem}
+.lead{font-size:clamp(1.15rem,3.2vw,1.5rem);line-height:1.5;color:var(--muted);max-width:34rem;margin:0 0 2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:.6rem;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost{color:var(--accent)}
+.btn.ghost:hover{background:var(--track)}
+
+/* Sections */
+section{padding:clamp(2.75rem,7vw,5rem) 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:clamp(1.9rem,6vw,2.75rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 .35rem}
+.sub{color:var(--muted);margin:0 0 2rem}
+
+/* Skills */
+.skills{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
+.skill-head{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.4rem}
+.skill-head span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:.6rem;background:var(--track);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--v);background:var(--accent);border-radius:99px}
+
+/* Projects */
+.projects{display:grid;gap:1.25rem}
+.card{display:grid;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1rem}
+.thumb{aspect-ratio:16/10;border-radius:.6rem;overflow:hidden;background:var(--track);border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.ph{display:grid;place-items:center;width:100%;height:100%;font-family:var(--serif);font-weight:700;font-size:2.5rem;color:var(--accent);background:linear-gradient(135deg,var(--track),var(--surface))}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.75rem 1rem;margin-bottom:.75rem}
+.card h3{font-family:var(--serif);font-size:1.3rem;line-height:1.25;margin:0 0 .3rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0}
+.view{font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;padding:.55rem 1.4rem}
+.view:hover{filter:brightness(1.1)}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:.25rem .85rem;font-size:.9rem;font-weight:600;margin:0 0 .85rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1rem;padding:0}
+.chips li,.chips button{font:inherit;font-size:.875rem;font-weight:600;padding:.25rem .85rem;border-radius:99px;background:var(--track);border:1px solid var(--line);color:var(--text)}
+.chips button{background:none;border:1px dashed var(--accent);color:var(--accent);cursor:pointer}
+.points{margin:0;padding-left:1.2rem;color:var(--muted)}
+.points li{margin-bottom:.35rem}
+.points li::marker{color:var(--accent)}
+@media (min-width:48rem){.card{grid-template-columns:15rem 1fr;gap:1.5rem;padding:1.25rem}}
+
+/* Project dialog */
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(100% - 1.5rem,44rem);max-height:calc(100dvh - 2rem);padding:0;border:1px solid var(--line);border-radius:1rem;background:var(--bg);color:var(--text)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(5,12,18,.72)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.1rem 1.25rem;border-bottom:1px solid var(--line)}
+.dh h3{margin:0 0 .2rem;font-family:var(--serif);font-size:1.25rem;line-height:1.3}
+.x{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.25rem;line-height:1;cursor:pointer}
+.db{overflow:auto;padding:1.25rem}
+.shot{aspect-ratio:16/10;border-radius:.6rem;overflow:hidden;border:1px solid var(--line);background:var(--track)}
+.shot.tall{aspect-ratio:auto;height:min(62dvh,30rem)}
+.shot.tall img{background:transparent}
+.shot img{width:100%;height:100%;object-fit:contain;background:#fff}
+.cap{text-align:center;color:var(--muted);font-weight:600;font-size:.95rem;margin:.75rem 0}
+.pager{display:flex;justify-content:center;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.pager button{width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.1rem;cursor:pointer}
+.pager span{color:var(--muted);font-variant-numeric:tabular-nums}
+.lab{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .5rem}
+.db .chips{margin:0}
+.db p{margin:0}
+
+/* About */
+.about p{max-width:40rem;margin:0 0 1.1rem}
+.contact{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem}
+
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.95rem}
+
+/* Larger screens */
+@media (min-width:48rem){
+  .skills{grid-template-columns:repeat(2,1fr);gap:1.75rem 3rem}
+}
+@media (max-width:30rem){
+  nav a{padding:.5rem .5rem;font-size:.95rem}
+  .brand{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Game loading screen */
+.loading body{overflow:hidden}
+#loader{display:none;position:fixed;inset:0;z-index:100;place-items:center;padding:1.5rem;background:radial-gradient(circle at 50% 30%,#14313a,#0b1520 65%);color:#e8f0f2;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:opacity .4s}
+.loading #loader{display:grid}
+#loader.out{opacity:0;pointer-events:none}
+.lbox{width:min(100%,26rem);text-align:center;position:relative}
+.lplayer{color:#ffd23f;letter-spacing:.3em;text-transform:uppercase;font-size:.85rem;margin:0 0 .5rem}
+.lname{font-size:clamp(2rem,9vw,3rem);font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;margin:0 0 1.5rem;text-shadow:3px 3px 0 #0b6e6e}
+.lbar{height:1.6rem;border:3px solid #5fd3c4;border-radius:.35rem;padding:3px;background:#0b1520}
+.lbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#5fd3c4 0 .6rem,transparent .6rem .75rem)}
+.lstat{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:#a3b5bd;margin:.75rem 0 1.75rem}
+.lstart{font:inherit;font-weight:700;letter-spacing:.15em;text-transform:uppercase;background:#ffd23f;color:#1a1400;border:0;border-radius:.35rem;padding:.85rem 1.8rem;cursor:pointer;box-shadow:0 4px 0 #b38f00;animation:blink 1s steps(2) infinite}
+.lstart:active{transform:translateY(3px);box-shadow:0 1px 0 #b38f00}
+.lstart:focus-visible,.lskip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lstart[hidden]{display:none}
+.lskip{position:absolute;top:1rem;right:1rem;font:inherit;background:none;border:1px solid #3b5866;color:#a3b5bd;padding:.45rem .9rem;border-radius:.35rem;cursor:pointer}
+.gem{position:absolute;width:1rem;height:1rem;rotate:45deg;opacity:.45;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -.9rem}}
+@keyframes blink{50%{opacity:.65}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="loader" role="dialog" aria-modal="true" aria-label="Loading portfolio">
+  <button class="lskip" id="lskip" type="button">Skip ▸</button>
+  <span class="gem" style="left:12%;top:22%;background:#a78bfa" aria-hidden="true"></span>
+  <span class="gem" style="right:14%;top:30%;background:#ffd23f;animation-delay:-1s" aria-hidden="true"></span>
+  <span class="gem" style="left:18%;bottom:20%;background:#5fd3c4;animation-delay:-2s" aria-hidden="true"></span>
+  <span class="gem" style="right:20%;bottom:16%;background:#f0568a;animation-delay:-.5s" aria-hidden="true"></span>
+  <div class="lbox">
+    <p class="lplayer">Player 1</p>
+    <p class="lname">John Carlo</p>
+    <div class="lbar" id="lbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="lfill"></i></div>
+    <p class="lstat"><span id="ltip">Loading skills…</span><span id="lpct">0%</span></p>
+    <button class="lstart" id="lstart" type="button" hidden>Press Start</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">John Carlo</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>John Carlo</h1>
+        <p class="lead">I build mobile apps and web systems with Flutter, PHP and Python.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn ghost" href="#about">About me</a>
+        </div>
+      </div>
+      <img class="me" src="images/me.jpg" width="288" height="288" alt="" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title">Skills</h2>
+      <p class="sub">Tools I build with.</p>
+      <ul class="skills">
+        <li><div class="skill-head"><span>HTML/CSS</span><span>90%</span></div><div class="bar" aria-hidden="true"><i style="--v:90%"></i></div></li>
+        <li><div class="skill-head"><span>PHP</span><span>90%</span></div><div class="bar" aria-hidden="true"><i style="--v:90%"></i></div></li>
+        <li><div class="skill-head"><span>Python</span><span>90%</span></div><div class="bar" aria-hidden="true"><i style="--v:90%"></i></div></li>
+        <li><div class="skill-head"><span>Flutter</span><span>90%</span></div><div class="bar" aria-hidden="true"><i style="--v:90%"></i></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 id="projects-title">Projects</h2>
+      <p class="sub">Selected work.</p>
+      <div class="projects" id="project-list"></div>
+      <noscript><p>Please enable JavaScript to view the projects.</p></noscript>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">About me</h2>
+      <p class="sub">A little about who I am.</p>
+      <p>Hi, I'm John Carlo! I'm a developer who enjoys creating apps, systems, and games. I like turning simple ideas into something useful and fun. Outside of coding, I enjoy gaming, going on motorcycle trips, fishing, swimming, and hiking. I'm always interested in learning new things, exploring new places, and improving my skills as a developer.</p>
+      <ul class="contact">
+        <li><a href="https://mail.google.com/mail/?view=cm&to=kaynser2207@gmail.com">Gmail</a></li>
+        <li><a href="https://github.com/kaynser">GitHub</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> John Carlo</div>
+</footer>
+
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+<dialog id="pd" aria-labelledby="pd-title">
+  <div class="dh">
+    <div><h3 id="pd-title"></h3><p class="meta" id="pd-meta"></p></div>
+    <button class="x" id="pd-x" type="button" aria-label="Close project details">&times;</button>
+  </div>
+  <div class="db" id="pd-body"></div>
+</dialog>
+
+<script>
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* ---- Edit your projects here. Put images in an /images folder (WebP, ~1000px wide). ---- */
+const PROJECTS=[
+ {title:"GRC Queue Tracking System",
+  meta:"Capstone Project · Global Reciprocal Colleges",
+  tags:["Flutter","PHP","MariaDB","Machine learning"],
+  points:["Flutter mobile app and PHP/MariaDB web system.","Machine-learning wait-time estimates."],
+  images:[],
+  desc:"A queue tracking system with a mobile app, a web dashboard, and estimated wait times."},
+ {title:"Vita Game",
+  meta:"Personal Project · Android",
+  tags:["Flutter","Android"],
+  points:["Four games in one app: Word Search, Raggler’s Challenge, Gem Match and Pipe Connect.","Stages, daily challenges, awards and coins."],
+  tall:true,
+  images:[{src:"images/vita-1.webp",cap:"Home screen"},{src:"images/vita-2.webp",cap:"Gem Match"},{src:"images/vita-3.webp",cap:"Raggler’s Challenge"},{src:"images/vita-4.webp",cap:"Pipe Connect"}],
+  desc:"A game hub for Android that brings several puzzle games together in one app."},
+ {title:"Tipid Cart",
+  meta:"Personal Project · Android",
+  tags:["Flutter","Android"],
+  points:["Shopping calculator with a running total in pesos.","Receipt history you can search, export as PDF, or share."],
+  tall:true,pos:"center 50%",
+  images:[{src:"images/tipid-1.webp",cap:"App icon"},{src:"images/tipid-2.webp",cap:"Shopping list with running total"},{src:"images/tipid-3.webp",cap:"Receipt with PDF export and sharing"},{src:"images/tipid-4.webp",cap:"Receipt history with search"}],
+  desc:"A shopping calculator app that turns each trip into a saved receipt.",
+  features:["Add items with a price and quantity and see the total update.","Save each shopping trip as a numbered receipt.","Search history by item, date, or receipt number.","Export a receipt as PDF or share it."]}
+];
+
+const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const initials=t=>t.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+function pic(p,i,w,h){
+  const src=p.images[i]&&p.images[i].src;
+  if(!src){const d=$("div","ph",initials(p.title));d.setAttribute("aria-hidden","true");return d}
+  const im=new Image();im.src=src;im.alt=p.images[i].cap||p.title;im.width=w;im.height=h;
+  im.loading="lazy";im.decoding="async";
+  im.onerror=()=>{const d=$("div","ph",initials(p.title));d.setAttribute("aria-hidden","true");im.replaceWith(d)};
+  return im;
+}
+const list=document.getElementById("project-list"),dlg=document.getElementById("pd"),body=document.getElementById("pd-body");
+
+PROJECTS.forEach(p=>{
+  const card=$("article","card"),th=$("div","thumb");const im0=pic(p,0,640,400);if(p.pos)im0.style.objectPosition=p.pos;th.append(im0);
+  const main=$("div"),head=$("div","head"),ttl=$("div");
+  ttl.append($("h3",0,p.title),$("p","meta",p.meta));
+  const view=$("button","view","View");view.type="button";
+  view.setAttribute("aria-label","View details: "+p.title);
+  view.onclick=()=>openProject(p);
+  head.append(ttl,view);main.append(head);
+  if(p.badge)main.append($("p","badge",p.badge));
+  const chips=$("ul","chips");chips.setAttribute("aria-label","Technologies");
+  p.tags.slice(0,6).forEach(t=>chips.append($("li",0,t)));
+  if(p.tags.length>6){const li=$("li"),b=$("button",0,"+"+(p.tags.length-6)+" more");b.type="button";b.onclick=()=>openProject(p);li.append(b);chips.append(li)}
+  const pts=$("ul","points");p.points.forEach(t=>pts.append($("li",0,t)));
+  main.append(chips,pts);card.append(th,main);list.append(card);
+});
+
+function section(label,node){body.append($("h4","lab",label),node)}
+function openProject(p){
+  document.getElementById("pd-title").textContent=p.title;
+  document.getElementById("pd-meta").textContent=p.meta;
+  body.replaceChildren();
+  let idx=0;
+  if(p.images.length){
+    const shot=$("div",p.tall?"shot tall":"shot"),cap=$("p","cap");cap.setAttribute("aria-live","polite");
+    const show=()=>{shot.replaceChildren(pic(p,idx,960,600));cap.textContent=p.images[idx].cap||"";cnt.textContent=(idx+1)+" / "+p.images.length};
+    const pager=$("div","pager"),prev=$("button",0,"←"),next=$("button",0,"→"),cnt=$("span");
+    prev.type=next.type="button";prev.setAttribute("aria-label","Previous image");next.setAttribute("aria-label","Next image");
+    prev.onclick=()=>{idx=(idx-1+p.images.length)%p.images.length;show()};
+    next.onclick=()=>{idx=(idx+1)%p.images.length;show()};
+    show();body.append(shot,cap);
+    if(p.images.length>1){pager.append(prev,cnt,next);body.append(pager)}
+  }
+  if(p.desc)body.append($("p",0,p.desc));
+  if(p.role)section("My role",$("p",0,p.role));
+  const tech=$("ul","chips");p.tags.forEach(t=>tech.append($("li",0,t)));section("Tech stack",tech);
+  if(p.features){const ul=$("ul","points");p.features.forEach(t=>ul.append($("li",0,t)));section("Key features",ul)}
+  dlg.showModal();body.scrollTop=0;
+}
+document.getElementById("pd-x").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+/* ---- Game loading screen ---- */
+(function(){
+  const root=document.documentElement,ld=document.getElementById("loader");
+  if(!root.classList.contains("loading"))return;
+  const parts=[...document.querySelectorAll("header.site,main,footer")];
+  parts.forEach(e=>e.inert=true);
+  const $id=i=>document.getElementById(i),fill=$id("lfill"),pct=$id("lpct"),tip=$id("ltip"),bar=$id("lbar"),start=$id("lstart"),skip=$id("lskip");
+  const tips=["Loading skills…","Compiling projects…","Polishing pixels…","Ready!"];
+  let loaded=document.readyState==="complete",over=false;
+  addEventListener("load",()=>{loaded=true});
+  const t0=performance.now();
+  function finish(){
+    if(over)return;over=true;clearInterval(timer);
+    try{sessionStorage.setItem("seen","1")}catch(e){}
+    ld.classList.add("out");parts.forEach(e=>e.inert=false);
+    setTimeout(()=>{root.classList.remove("loading");ld.hidden=true;window.scrollTo(0,0)},400);
+  }
+  const timer=setInterval(()=>{
+    let v=Math.min((performance.now()-t0)/1900,1);
+    if(!loaded)v=Math.min(v,.9);
+    const p=Math.floor(v*20)*5;
+    fill.style.width=p+"%";pct.textContent=p+"%";bar.setAttribute("aria-valuenow",p);
+    tip.textContent=tips[Math.min(Math.floor(p/30),3)];
+    if(p>=100){clearInterval(timer);start.hidden=false;start.focus()}
+  },60);
+  start.onclick=skip.onclick=finish;
+  addEventListener("keydown",e=>{if(e.key==="Escape")finish()});
+  skip.focus();
+})();
+</script>
+</body>
+</html>
